@@ -77,8 +77,9 @@ run-server_ controller/StudioController -> none:
     try:
       suffix := AUTH-TOKEN != null ? "/?token=<AUTH-TOKEN>" : "/"
       print "ESP32-CAM Web Studio listening on http://$network.address:$PORT$suffix"
-      // `accept` may return null on a spurious wake-up (empty backlog), so
-      // null does not mean the listener was closed: keep waiting.
+      // WORKAROUND(toitlang/toit#3451): `accept` may return null on a spurious
+      // wake-up (empty backlog), so null does not mean the listener was closed:
+      // keep waiting. Revert to `while socket := server.accept:` once fixed.
       while true:
         socket := server.accept
         if not socket: continue
