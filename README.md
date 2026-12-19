@@ -30,9 +30,9 @@ toit run --project-root . tests/studio-test.toit
 
 ## Firmware
 
-This demo needs a Toit firmware with `esp32.dvp` (ESP-IDF 6.1.1, `CONFIG_TOIT_ENABLE_DVP=y`; for the AI-Thinker ESP32-CAM use an `esp32-spiram` envelope). Most of that is not yet in an official Toit release. Which pull requests are required, how to build the firmware, and what to migrate once they are merged is tracked in [close2/toit-esp32-cam-stack](https://github.com/close2/toit-esp32-cam-stack).
+This demo needs a Toit firmware with `esp32.dvp` (ESP-IDF 6.1.1, `CONFIG_TOIT_ENABLE_DVP=y`; for the AI-Thinker ESP32-CAM use an `esp32-spiram` envelope). Most of that is not yet in an official Toit release. Which pull requests are required, how to build the firmware, and what to migrate once they are merged is tracked in [close2/toit-pending-changes](https://github.com/close2/toit-pending-changes).
 
-The server loop skips a spurious `null` from `ServerSocket.accept` (`if not socket: continue`); this is only needed until [toitlang/toit#3451](https://github.com/toitlang/toit/pull/3451) is released. The AI-Thinker firmware image is larger than the default app partition, so flash with a custom partition table (see the tracking repo).
+The server loop skips a spurious `null` from `ServerSocket.accept` (`if not socket: continue`); this is only needed until [toitlang/toit#3451](https://github.com/toitlang/toit/pull/3451) is released. The AI-Thinker firmware image is larger than the default app partition, so flash with a custom partition table (see `docs/firmware.md` in the tracking repo).
 
 ## Dependencies
 
