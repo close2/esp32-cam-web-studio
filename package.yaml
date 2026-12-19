@@ -1,0 +1,9 @@
+name: esp32-cam-web-studio
+description: Interactive browser MJPEG streaming studio with live ISP controls, resolution switching, telemetry, and flash still capture.
+license: 0BSD
+environment:
+  sdk: ^2.0.1-pre.80
+dependencies:
+  esp32-cam:
+    url: github.com/close2/toit-cam
+    version: ^0.1.0
